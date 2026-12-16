@@ -6,33 +6,30 @@
   <meta name="color-scheme" content="dark">
   <title>Extração de unidades administrativas</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="extraction.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="main.js" defer></script>
 </head>
 <body>
   <main>
     <h1>Extração de unidades administrativas</h1>
-    <p>Envie de 1 a <span id="max-documents">5</span> documentos (PDF ou DOCX) para extrair as unidades mencionadas.</p>
+    <p>Envie de 1 a 5 documentos (PDF ou DOCX) para extrair as unidades mencionadas.</p>
     <p class="hint">Limite total: 50 MB.</p>
 
     <noscript>
       <div class="error">Esta aplicação precisa do JavaScript habilitado.</div>
     </noscript>
 
-    <div class="key-status">
-      <span id="key-status-text" class="hint">Nenhuma chave de API salva.</span>
-      <span class="key-actions">
-        <button id="change-key" class="secondary-button" type="button">Trocar chave</button>
-        <button id="remove-key" class="secondary-button" type="button">Remover chave</button>
-      </span>
-    </div>
-
     <form id="documents-form">
       <label for="documents">Documentos (PDF ou DOCX)</label>
       <br>
       <input id="documents" name="documents" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple required>
       <label class="file-picker" for="documents">Escolher arquivos</label>
-      <p class="hint" id="file-summary" aria-live="polite">Nenhum arquivo escolhido</p>
+      <div id="file-summary" class="hint file-summary" aria-live="polite">Nenhum arquivo escolhido</div>
+      <div class="field">
+        <label for="model">Modelo do Gemini</label>
+        <select id="model" name="model" disabled>
+          <option value="">Carregando modelos...</option>
+        </select>
+      </div>
       <button class="primary-button" type="submit">Extrair informações</button>
     </form>
 
@@ -59,26 +56,5 @@
       <pre id="result-text"></pre>
     </section>
   </main>
-
-  <dialog id="key-dialog" aria-labelledby="key-dialog-title">
-    <form id="key-form" method="dialog">
-      <h2 id="key-dialog-title">Chave de API do Gemini</h2>
-      <p>
-        Para usar a aplicação, informe sua chave de API do Gemini. Ela fica salva
-        apenas neste navegador (<code>localStorage</code>) e é enviada somente à API do Google.
-      </p>
-      <p class="hint">
-        Não tem uma chave? Gere uma no
-        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
-      </p>
-      <label for="key-input">Chave de API</label>
-      <input id="key-input" class="text-input" type="password" autocomplete="off" spellcheck="false" required>
-      <div id="key-error" class="error" role="alert" hidden></div>
-      <div class="dialog-actions">
-        <button id="key-cancel" class="secondary-button" type="button">Cancelar</button>
-        <button type="submit">Salvar chave</button>
-      </div>
-    </form>
-  </dialog>
 </body>
 </html>

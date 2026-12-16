@@ -19,12 +19,6 @@ main {
 }
 h1 { margin-top: 0; font-size: 1.6rem; }
 p { line-height: 1.5; }
-a { color: #8db8f2; }
-code {
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  background: #252a36;
-}
 input, button { font: inherit; }
 input[type="file"] {
   position: absolute;
@@ -51,6 +45,42 @@ input[type="file"]:focus-visible + .file-picker {
   outline: 3px solid #8db8f2;
   outline-offset: 2px;
 }
+.file-summary {
+  margin: 0.5rem 0 1rem;
+}
+.file-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.file-list li {
+  margin: 0.2rem 0;
+  overflow-wrap: anywhere;
+}
+.file-name {
+  color: #e6e9ef;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 320px;
+  margin: 0.5rem 0 1.25rem;
+}
+select {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  color: inherit;
+  background: #0f1117;
+  border: 1px solid #3a4152;
+  border-radius: 6px;
+}
+select:focus-visible {
+  outline: 3px solid #8db8f2;
+  outline-offset: 1px;
+}
+select:disabled {
+  opacity: 0.6;
+}
 button {
   border: 0;
   border-radius: 6px;
@@ -68,14 +98,6 @@ button:disabled {
   cursor: wait;
   opacity: 0.6;
 }
-.secondary-button {
-  padding: 0.45rem 0.8rem;
-  color: #8db8f2;
-  background: transparent;
-  border: 1px solid #4a6fa8;
-}
-.secondary-button:hover { background: #1e2a40; }
-.secondary-button:disabled { cursor: not-allowed; }
 .cancel-button { background: #b3261e; }
 .cancel-button:hover { background: #8c1d18; }
 .hint { color: #9aa4b8; font-size: 0.92rem; }
@@ -144,55 +166,6 @@ pre {
   background: #0f1117;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-.key-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin: 1.25rem 0 0.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  background: #1f2330;
-}
-.key-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-dialog {
-  width: calc(100% - 2rem);
-  max-width: 480px;
-  padding: 1.5rem;
-  color: inherit;
-  background: #171a23;
-  border: 1px solid #2a2f3c;
-  border-radius: 12px;
-  box-shadow: 0 16px 40px #000000aa;
-}
-dialog::backdrop { background: #000000b3; }
-dialog h2 { margin-top: 0; font-size: 1.3rem; }
-dialog .error { margin: 0 0 1rem; }
-.text-input {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  margin: 0.4rem 0 1rem;
-  padding: 0.65rem 0.75rem;
-  color: inherit;
-  background: #0f1117;
-  border: 1px solid #3a4152;
-  border-radius: 6px;
-}
-.text-input:focus-visible {
-  outline: 3px solid #8db8f2;
-  outline-offset: 1px;
-}
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
 }
 @keyframes spin {
   to { transform: rotate(360deg); }
