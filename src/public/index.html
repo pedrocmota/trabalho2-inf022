@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Extração de unidades administrativas</title>
+  <title>Participantes da auditoria</title>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Extração de unidades administrativas</h1>
-    <p>Envie de 1 a 5 documentos (PDF ou DOCX) para extrair as unidades mencionadas.</p>
+    <h1>Participantes da auditoria</h1>
+    <p>Informe o objeto da auditoria e envie de 1 a 5 documentos (PDF ou DOCX), como o Regulamento Geral, para identificar as unidades que participam do processo e os artigos relacionados.</p>
     <p class="hint">Limite total: 50 MB.</p>
 
     <noscript>
@@ -19,6 +19,19 @@
     </noscript>
 
     <form id="documents-form">
+      <div class="field field-wide">
+        <label for="audit-object">Objeto da auditoria</label>
+        <input id="audit-object" name="auditObject" type="text" list="audit-object-suggestions" maxlength="500" placeholder="Ex.: Gestão de segurança da informação" autocomplete="off" required>
+        <datalist id="audit-object-suggestions">
+          <option value="Gestão de segurança da informação"></option>
+          <option value="Proteção de dados pessoais (LGPD)"></option>
+          <option value="Gestão de pessoas"></option>
+          <option value="Terceirização de serviços"></option>
+          <option value="Licitações e contratos"></option>
+          <option value="Diárias e passagens"></option>
+          <option value="Gestão de saúde"></option>
+        </datalist>
+      </div>
       <label for="documents">Documentos (PDF ou DOCX)</label>
       <br>
       <input id="documents" name="documents" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple required>
@@ -30,7 +43,7 @@
           <option value="">Carregando modelos...</option>
         </select>
       </div>
-      <button class="primary-button" type="submit">Extrair informações</button>
+      <button class="primary-button" type="submit">Identificar participantes</button>
     </form>
 
     <div id="progress" class="progress" role="status" aria-live="polite" aria-busy="false" hidden>

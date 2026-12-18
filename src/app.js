@@ -4,11 +4,13 @@ import { fileURLToPath } from "node:url";
 import {
   AVAILABLE_MODELS,
   DEFAULT_MODEL,
+  MAX_AUDIT_OBJECT_LENGTH,
   MAX_DOCUMENTS,
   ApiError,
   ProcessingCancelled,
   extractDocuments,
   findFileType,
+  normalizeAuditObject,
 } from "./extraction.js";
 
 const MAX_TOTAL_SIZE = 50 * 1024 * 1024;
@@ -50,6 +52,20 @@ function receiveFiles(req, res) {
       reject(new RequestError(status, message));
     });
   });
+}
+
+function getAuditObject(body) {
+  const auditObject = normalizeAuditObject(body?.auditObject);
+  if (!auditObject) {
+    throw new RequestError(400, "Informe o objeto da auditoria.");
+  }
+  if (auditObject.length > MAX_AUDIT_OBJECT_LENGTH) {
+    throw new RequestError(
+      400,
+      `O objeto da auditoria deve ter no máximo ${MAX_AUDIT_OBJECT_LENGTH} caracteres.`,
+    );
+  }
+  return auditObject;
 }
 
 function getModel(body) {
@@ -115,10 +131,12 @@ export function createApp({ apiKey }) {
       return;
     }
 
+    let auditObject;
     let documents;
     let model;
     try {
       const files = await receiveFiles(req, res);
+      auditObject = getAuditObject(req.body);
       model = getModel(req.body);
       documents = getDocuments(files);
     } catch (error) {
@@ -154,6 +172,7 @@ export function createApp({ apiKey }) {
     try {
       const result = await extractDocuments(documents, {
         apiKey,
+        auditObject,
         model,
         signal: controller.signal,
         onProgress: (progress) => send({ type: "progress", ...progress }),

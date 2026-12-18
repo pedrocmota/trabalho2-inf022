@@ -66,7 +66,11 @@ input[type="file"]:focus-visible + .file-picker {
   max-width: 320px;
   margin: 0.5rem 0 1.25rem;
 }
-select {
+.field-wide {
+  max-width: none;
+  margin-top: 1.25rem;
+}
+select, input[type="text"] {
   font: inherit;
   padding: 0.6rem 0.75rem;
   color: inherit;
@@ -74,7 +78,10 @@ select {
   border: 1px solid #3a4152;
   border-radius: 6px;
 }
-select:focus-visible {
+input[type="text"]::placeholder {
+  color: #6f7a8f;
+}
+select:focus-visible, input[type="text"]:focus-visible {
   outline: 3px solid #8db8f2;
   outline-offset: 1px;
 }

@@ -6,6 +6,7 @@
   const sizeFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
   const form = document.querySelector("#documents-form");
+  const auditObjectInput = document.querySelector("#audit-object");
   const fileInput = document.querySelector("#documents");
   const fileSummary = document.querySelector("#file-summary");
   const modelSelect = document.querySelector("#model");
@@ -71,7 +72,10 @@
     fileSummary.replaceChildren(list);
   }
 
-  function checkSelection() {
+  function checkSelection(auditObject) {
+    if (!auditObject) {
+      throw new Error("Informe o objeto da auditoria.");
+    }
     const files = Array.from(fileInput.files);
     if (!files.length) {
       throw new Error("Selecione ao menos um arquivo PDF ou DOCX.");
@@ -100,14 +104,26 @@
     progressDetails.textContent = `Tentativa ${attempt} de ${maxAttempts}.`;
   }
 
-  function showResult(result) {
+  function resultFileName(auditObject) {
+    const slug = auditObject
+      .normalize("NFKD")
+      .replace(/[^\w\s-]/g, "")
+      .trim()
+      .replace(/[\s_-]+/g, "-")
+      .toLowerCase()
+      .slice(0, 60)
+      .replace(/-+$/, "");
+    return slug ? `participantes-${slug}.json` : "participantes.json";
+  }
+
+  function showResult(result, auditObject) {
     resultText.textContent = result;
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     downloadUrl = URL.createObjectURL(
       new Blob([result], { type: "application/json;charset=utf-8" }),
     );
     downloadResult.href = downloadUrl;
-    downloadResult.download = "resultado.json";
+    downloadResult.download = resultFileName(auditObject);
     downloadResult.hidden = false;
     resultPanel.hidden = false;
   }
@@ -126,7 +142,7 @@
     progress.hidden = !processing;
     progress.setAttribute("aria-busy", String(processing));
     submitButton.disabled = processing;
-    submitButton.textContent = processing ? "Processando..." : "Extrair informações";
+    submitButton.textContent = processing ? "Processando..." : "Identificar participantes";
     modelSelect.disabled = processing || !modelsLoaded;
     cancelButton.hidden = !processing;
     cancelButton.disabled = false;
@@ -164,7 +180,9 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
+    const auditObject = auditObjectInput.value.replace(/\s+/g, " ").trim();
     const formData = new FormData(form);
+    formData.set("auditObject", auditObject);
     const count = fileInput.files.length;
     progressMessage.textContent = count
       ? `Enviando ${count} arquivo${count === 1 ? "" : "s"} para análise...`
@@ -178,7 +196,7 @@
     abortController = new AbortController();
 
     try {
-      checkSelection();
+      checkSelection(auditObject);
 
       let response;
       try {
@@ -201,7 +219,7 @@
         if (data.type === "progress") {
           showProgress(data);
         } else if (data.type === "complete") {
-          showResult(data.result);
+          showResult(data.result, auditObject);
           finished = true;
         } else if (data.type === "error") {
           throw new Error(data.message);
